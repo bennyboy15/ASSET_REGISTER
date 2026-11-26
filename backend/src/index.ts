@@ -4,12 +4,17 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { logger } from "hono/logger";
+import { assetsRouter } from "./routes/assets.routes.js";
+import { assetTypesRouter } from "./routes/assetTypes.routes.js";
 
 const app = new Hono();
 
 app.use("/api/*", cors()); // add {origin: } when running in production
 app.use(logger());
 
+// ROUTES
+app.route("/api/assets", assetsRouter);
+app.route("/api/assetTypes", assetTypesRouter);
 app.get("/api/health", (c) => {
     return c.json({ status: "ok" });
 });
