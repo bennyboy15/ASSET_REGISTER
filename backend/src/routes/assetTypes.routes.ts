@@ -7,9 +7,11 @@ import { assetTypeCreate, assetTypeUpdate, idParam } from "../zodSchemas.js";
 
 export const assetTypesRouter = new Hono();
 
-// GET /assetTypes
+// GET /assetTypes            -> asset types only
+// GET /assetTypes?include=assets -> asset types with their assets
 assetTypesRouter.get("/", async (c) => {
-    return c.json(await db.select().from(assetTypes));
+    const withAssets = c.req.query("include") === "assets";
+    return c.json(await db.query.assetTypes.findMany({ with: withAssets ? { assets: true } : undefined }));
 });
 
 // GET /assetTypes/:id

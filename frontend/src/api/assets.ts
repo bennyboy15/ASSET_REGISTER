@@ -1,6 +1,6 @@
 import { api } from "./api";
 
-type Asset = {
+export type Asset = {
     id: number;
     name: string;
     lastService: string;

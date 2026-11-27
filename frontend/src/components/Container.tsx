@@ -16,7 +16,7 @@ function Container({ title, subtitle, children, closeButton, onClose }: Props) {
         <Card className="p-0 m-0 flex flex-col gap-0">
             <CardHeader className="flex items-center justify-between border-b border-border p-2 pl-4">
                 <div className="flex gap-4 items-center">
-                    <User className="text-blue-500 bg-blue-100 p-1 rounded-full" size={30} />
+                    <User color="#2e6eb9" className=" bg-blue-100 p-1 rounded-full" size={30} />
                     <div className="flex flex-col">
                         <h3 className="text-lg text-gray-800 font-semibold align-bottom">{title}</h3>
                         <p className="text-[10px] text-gray-500 align-top">{subtitle}</p>

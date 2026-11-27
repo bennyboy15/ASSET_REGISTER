@@ -1,4 +1,5 @@
-import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
+import { integer, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
 const timestamps = {
     createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -23,8 +24,20 @@ export const assetTypes = pgTable("assetTypes", {
 
 export const assets = pgTable("assets", {
     id: serial("id").primaryKey(),
+    assetTypeId: integer("assetTypeId").references(() => assetTypes.id),
     name: text("name").notNull(),
     lastService: timestamp("lastService").notNull(),
     nextService: timestamp("nextService").notNull(),
     ...timestamps,
 });
+
+export const assetTypesRelations = relations(assetTypes, ({ many }) => ({
+    assets: many(assets),
+}));
+
+export const assetsRelations = relations(assets, ({ one }) => ({
+    assetType: one(assetTypes, {
+        fields: [assets.assetTypeId],
+        references: [assetTypes.id],
+    }),
+}));
