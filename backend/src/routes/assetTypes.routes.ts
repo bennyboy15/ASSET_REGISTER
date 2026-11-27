@@ -15,9 +15,14 @@ assetTypesRouter.get("/", async (c) => {
 });
 
 // GET /assetTypes/:id
+// GET /assetTypes/:id?include=assets
 assetTypesRouter.get("/:id", zValidator("param", idParam), async (c) => {
     const { id } = c.req.valid("param");
-    const [assetType] = await db.select().from(assetTypes).where(eq(assetTypes.id, id));
+    const withAssets = c.req.query("include") === "assets";
+    const assetType = await db.query.assetTypes.findFirst({
+        where: eq(assetTypes.id, id),
+        with: withAssets ? { assets: true } : undefined,
+    });
     return assetType ? c.json(assetType) : c.json({ message: "Asset Type not found" }, 404);
 });
 
